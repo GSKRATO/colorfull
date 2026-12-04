@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reported Speech Quiz (15 Questions)</title>
+  <title>Reported Speech Quiz — Intermediate+ (15 Questions)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -28,7 +28,7 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -151,8 +151,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>Reported Speech Quiz</h1>
-      <p class="subtitle">15 questions • Choose the correct reported form and check your score.</p>
+      <h1>Reported Speech Quiz (Harder)</h1>
+      <p class="subtitle">15 questions • Watch out for word order, reporting verbs, and tense exceptions.</p>
     </header>
 
     <form id="quiz-form"></form>
@@ -168,94 +168,94 @@
   <script>
     const questions = [
       {
-        q: '1. Direct: "I am tired," Anna said. -> Anna said that she ___ tired.',
-        options: ["is", "was", "has been", "will be"],
+        q: '1. Direct: "How long have you been waiting?" she asked. -> She asked how long ___.',
+        options: ["had I been waiting", "I had been waiting", "have I been waiting", "I have been waiting"],
         answer: 1,
-        note: "Present Simple (am) shifts back to Past Simple (was)."
+        note: "Indirect questions keep statement word order (subject + verb) and shift Present Perfect Continuous to Past Perfect Continuous."
       },
       {
-        q: '2. Direct: "We visited Rome last year," they said. -> They said they ___ Rome the year before.',
-        options: ["visited", "have visited", "had visited", "were visiting"],
+        q: '2. Direct: "I am leaving for Berlin tonight," he says in his latest message. -> He says he ___ for Berlin tonight.',
+        options: ["was leaving", "had left", "is leaving", "left"],
         answer: 2,
-        note: "Past Simple shifts to Past Perfect (had visited), and 'last year' becomes 'the year before'."
+        note: "When the reporting verb is in the present ('says'), tenses usually do not backshift."
       },
       {
-        q: '3. Direct: "I will call you tomorrow," Tom said. -> Tom said he ___ me the next day.',
-        options: ["will call", "can call", "would call", "called"],
+        q: '3. Direct: "You must submit the report by Friday," the manager said. -> The manager said we ___ submit the report by Friday.',
+        options: ["must to", "had to", "have had to", "were having to"],
+        answer: 1,
+        note: "'Must' expressing obligation normally changes to 'had to' in reported speech."
+      },
+      {
+        q: '4. Direct: "I didn’t break the glass," said Mark. -> Mark ___ the glass.',
+        options: ["refused breaking", "denied breaking", "blamed breaking", "suggested breaking"],
+        answer: 1,
+        note: "'Deny + -ing' (or 'deny that...') fits negative claims; 'refuse' takes 'to + infinitive'."
+      },
+      {
+        q: '5. Direct: "We arrived two days ago," they told me. -> They told me they had arrived two days ___.',
+        options: ["ago", "before", "earlier", "previously"],
+        answer: 1,
+        note: "Time expressions with 'ago' usually shift to 'before' ('two days before')."
+      },
+      {
+        q: '6. Direct: "Why didn’t you tell me earlier?" Paul asked. -> Paul asked why I ___ earlier.',
+        options: ["didn't tell him", "hadn't told him", "wasn't telling him", "haven't told him"],
+        answer: 1,
+        note: "Past Simple negative ('didn't tell') backshifts to Past Perfect negative ('hadn't told')."
+      },
+      {
+        q: '7. Direct: "You had better start revising now," the tutor said. -> The tutor said I ___ start revising then.',
+        options: ["had better", "would better", "used to", "ought"],
+        answer: 0,
+        note: "'Had better' stays unchanged ('had better') in reported speech."
+      },
+      {
+        q: '8. Direct: "I’ll help you move the sofa," said Nina. -> Nina ___ move the sofa.',
+        options: ["offered to help", "offered helping", "suggested to help", "agreed helping"],
+        answer: 0,
+        note: "'Offer' is followed by 'to + infinitive' ('offered to help')."
+      },
+      {
+        q: '9. Direct: "Did you lock the front door?" my dad asked. -> My dad asked ___ the front door.',
+        options: ["had I locked", "if I had locked", "whether did I lock", "that I had locked"],
+        answer: 1,
+        note: "Yes/No questions use 'if' or 'whether' followed by normal statement word order."
+      },
+      {
+        q: '10. Direct: "Water boils at 100°C," the teacher explained. -> The teacher explained that water ___ at 100°C.',
+        options: ["boiled", "boils", "had boiled", "was boiling"],
+        answer: 1,
+        note: "General truths and scientific facts often remain in the Present Simple ('boils')."
+      },
+      {
+        q: '11. Direct: "I won’t go to that meeting," said Clara. -> Clara ___ to that meeting.',
+        options: ["denied going", "refused to go", "admitted going", "insisted going"],
+        answer: 1,
+        note: "Refusing an action/invitation is naturally reported with 'refuse to + verb'."
+      },
+      {
+        q: '12. Direct: "Whose coat is this on the chair?" asked Liam. -> Liam asked whose coat ___ on the chair.',
+        options: ["this was", "that was", "was that", "it is"],
+        answer: 1,
+        note: "Demonstrative 'this' shifts to 'that', keeping statement word order ('that was')."
+      },
+      {
+        q: '13. Direct: "You should see a doctor about that cough," he advised me. -> He advised me ___ a doctor about that cough.',
+        options: ["see", "seeing", "to see", "that see"],
         answer: 2,
-        note: "'Will' changes to 'would', and 'tomorrow' becomes 'the next day' / 'the following day'."
+        note: "'Advise + object + to-infinitive' ('advised me to see') is the standard pattern."
       },
       {
-        q: '4. Direct: "Where do you live?" she asked me. -> She asked me where I ___.',
-        options: ["live", "do live", "lived", "did live"],
+        q: '14. Direct: "I was going to call you, but my phone died," said Sam. -> Sam said he ___ call me, but his phone had died.',
+        options: ["was going to", "is going to", "would go to", "had gone to"],
+        answer: 0,
+        note: "'Was going to' commonly remains unchanged in reported speech."
+      },
+      {
+        q: '15. Direct: "I have never seen such a clear sky," she remarked. -> She remarked that she ___ such a clear sky.',
+        options: ["never saw", "has never seen", "had never seen", "was never seeing"],
         answer: 2,
-        note: "Reported questions use statement word order (subject + verb) and tense backshift."
-      },
-      {
-        q: '5. Direct: "Do you speak Spanish?" he asked. -> He asked ___ I spoke Spanish.',
-        options: ["that", "if", "did", "what"],
-        answer: 1,
-        note: "Yes/No questions take 'if' or 'whether' in reported speech."
-      },
-      {
-        q: '6. Direct: "Close the window," the teacher said to me. -> The teacher told me ___ the window.',
-        options: ["close", "closing", "to close", "closed"],
-        answer: 2,
-        note: "Commands/requests usually take 'tell/ask + object + to-infinitive'."
-      },
-      {
-        q: '7. Direct: "Don’t touch that wire!" he warned us. -> He warned us ___ that wire.',
-        options: ["not touch", "not to touch", "to not touching", "don't touch"],
-        answer: 1,
-        note: "Negative infinitive form in reported speech is 'not to + verb'."
-      },
-      {
-        q: '8. Direct: "I have finished my homework," said Leo. -> Leo said that he ___ his homework.',
-        options: ["finished", "has finished", "had finished", "was finishing"],
-        answer: 2,
-        note: "Present Perfect shifts to Past Perfect (had finished)."
-      },
-      {
-        q: '9. Direct: "I can swim," said Mia. -> Mia said she ___ swim.',
-        options: ["can", "could", "must", "may"],
-        answer: 1,
-        note: "'Can' backshifts to 'could'."
-      },
-      {
-        q: '10. Direct: "I am studying right now," Sam said. -> Sam said he was studying ___.',
-        options: ["right now", "then", "tonight", "ago"],
-        answer: 1,
-        note: "'Now' / 'right now' typically shifts to 'then' / 'at that moment'."
-      },
-      {
-        q: '11. Which reporting verb usually takes a direct object before "that"?',
-        options: ["say", "tell", "explain", "admit"],
-        answer: 1,
-        note: "'Tell' normally takes an object (told me that...), whereas 'say' does not require one."
-      },
-      {
-        q: '12. Direct: "Why are you late?" the boss asked. -> The boss asked why I ___ late.',
-        options: ["am", "was", "were", "be"],
-        answer: 1,
-        note: "Subject is 'I', so Past Simple is 'was'."
-      },
-      {
-        q: '13. Direct: "Let’s take a break," said Dan. -> Dan suggested ___ a break.',
-        options: ["take", "to take", "taking", "took"],
-        answer: 2,
-        note: "'Suggest' is commonly followed by a gerund (-ing) or a 'that' clause."
-      },
-      {
-        q: '14. Direct: "I bought this book here," Sarah said. -> Sarah said she had bought ___ book ___.',
-        options: ["this / here", "that / there", "the / here", "that / here"],
-        answer: 1,
-        note: "'This' often changes to 'that' and 'here' to 'there'."
-      },
-      {
-        q: '15. Direct: "I was sleeping when you called," said Ben. -> Ben said he ___ when I called.',
-        options: ["slept", "has slept", "had been sleeping", "is sleeping"],
-        answer: 2,
-        note: "Past Continuous often shifts to Past Perfect Continuous (had been sleeping)."
+        note: "Present Perfect ('have never seen') shifts to Past Perfect ('had never seen')."
       }
     ];
 
@@ -347,5 +347,3 @@
   </script>
 </body>
 </html>
-
-
