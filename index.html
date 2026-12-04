@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reported Speech Quiz — Intermediate+ (15 Questions)</title>
+  <title>Reported Speech Quiz — Advanced Traps (15 Questions)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -151,8 +151,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>Reported Speech Quiz (Harder)</h1>
-      <p class="subtitle">15 questions • Watch out for word order, reporting verbs, and tense exceptions.</p>
+      <h1>Reported Speech: Advanced Traps</h1>
+      <p class="subtitle">15 questions • Past modals, unreal tenses, reporting verbs, and subtle exceptions.</p>
     </header>
 
     <form id="quiz-form"></form>
@@ -168,94 +168,94 @@
   <script>
     const questions = [
       {
-        q: '1. Direct: "How long have you been waiting?" she asked. -> She asked how long ___.',
-        options: ["had I been waiting", "I had been waiting", "have I been waiting", "I have been waiting"],
+        q: '1. Direct: "She must have missed the train," said Paul. -> Paul said she ___ the train.',
+        options: ["had to miss", "must have missed", "must had missed", "would have missed"],
         answer: 1,
-        note: "Indirect questions keep statement word order (subject + verb) and shift Present Perfect Continuous to Past Perfect Continuous."
+        note: "'Must have + past participle' (past deduction) does not backshift in reported speech."
       },
       {
-        q: '2. Direct: "I am leaving for Berlin tonight," he says in his latest message. -> He says he ___ for Berlin tonight.',
-        options: ["was leaving", "had left", "is leaving", "left"],
+        q: '2. Direct: "I wish I had more free time," said Elena. -> Elena said she ___ more free time.',
+        options: ["wished she had had", "wished she had", "wished she has", "had wished she had"],
+        answer: 1,
+        note: "In 'wish + Past Simple' (unreal present), the Past Simple inside the wish clause stays Past Simple ('had')."
+      },
+      {
+        q: '3. Direct: "I’d rather stay home tonight," said Mark. -> Mark said he ___ home that night.',
+        options: ["would rather stayed", "had rather stay", "would rather stay", "would rather to stay"],
         answer: 2,
-        note: "When the reporting verb is in the present ('says'), tenses usually do not backshift."
+        note: "'Would rather + bare infinitive' stays unchanged ('would rather stay'), while 'tonight' shifts to 'that night'."
       },
       {
-        q: '3. Direct: "You must submit the report by Friday," the manager said. -> The manager said we ___ submit the report by Friday.',
-        options: ["must to", "had to", "have had to", "were having to"],
+        q: '4. Direct: "You needn’t have brought an umbrella; it’s sunny," she told me. -> She told me I ___ an umbrella.',
+        options: ["didn't need to bring", "needn't have brought", "hadn't needed to bring", "mustn't have brought"],
         answer: 1,
-        note: "'Must' expressing obligation normally changes to 'had to' in reported speech."
+        note: "'Needn't have + past participle' usually remains unchanged in reported speech."
       },
       {
-        q: '4. Direct: "I didn’t break the glass," said Mark. -> Mark ___ the glass.',
-        options: ["refused breaking", "denied breaking", "blamed breaking", "suggested breaking"],
-        answer: 1,
-        note: "'Deny + -ing' (or 'deny that...') fits negative claims; 'refuse' takes 'to + infinitive'."
-      },
-      {
-        q: '5. Direct: "We arrived two days ago," they told me. -> They told me they had arrived two days ___.',
-        options: ["ago", "before", "earlier", "previously"],
-        answer: 1,
-        note: "Time expressions with 'ago' usually shift to 'before' ('two days before')."
-      },
-      {
-        q: '6. Direct: "Why didn’t you tell me earlier?" Paul asked. -> Paul asked why I ___ earlier.',
-        options: ["didn't tell him", "hadn't told him", "wasn't telling him", "haven't told him"],
-        answer: 1,
-        note: "Past Simple negative ('didn't tell') backshifts to Past Perfect negative ('hadn't told')."
-      },
-      {
-        q: '7. Direct: "You had better start revising now," the tutor said. -> The tutor said I ___ start revising then.',
-        options: ["had better", "would better", "used to", "ought"],
+        q: '5. Direct: "I’m getting used to driving on the left," said Noah. -> Noah said he ___ on the left.',
+        options: ["was getting used to driving", "got used to drive", "used to drive", "was used to drive"],
         answer: 0,
-        note: "'Had better' stays unchanged ('had better') in reported speech."
+        note: "'Get used to + -ing' is a state/process verb phrase; 'am getting' backshifts to 'was getting' while 'used to driving' stays."
       },
       {
-        q: '8. Direct: "I’ll help you move the sofa," said Nina. -> Nina ___ move the sofa.',
-        options: ["offered to help", "offered helping", "suggested to help", "agreed helping"],
+        q: '6. Direct: "You caused this delay!" she said to him. -> She ___ the delay.',
+        options: ["blamed him for causing", "blamed him to cause", "accused him for causing", "charged him of causing"],
         answer: 0,
-        note: "'Offer' is followed by 'to + infinitive' ('offered to help')."
+        note: "The standard pattern is 'blame + someone + for + -ing/noun' (whereas 'accuse' takes 'of')."
       },
       {
-        q: '9. Direct: "Did you lock the front door?" my dad asked. -> My dad asked ___ the front door.',
-        options: ["had I locked", "if I had locked", "whether did I lock", "that I had locked"],
+        q: '7. Direct: "Please don’t tell anyone what I said," she begged us. -> She begged us ___ anyone what she had said.',
+        options: ["not telling", "not to tell", "to not telling", "don't tell"],
         answer: 1,
-        note: "Yes/No questions use 'if' or 'whether' followed by normal statement word order."
+        note: "'Beg + object + not to + infinitive' reports a strong negative plea."
       },
       {
-        q: '10. Direct: "Water boils at 100°C," the teacher explained. -> The teacher explained that water ___ at 100°C.',
-        options: ["boiled", "boils", "had boiled", "was boiling"],
+        q: '8. Direct: "If I were you, I would accept the offer," my brother said. -> My brother advised me ___ the offer.',
+        options: ["accepting", "to accept", "accepted", "that accept"],
         answer: 1,
-        note: "General truths and scientific facts often remain in the Present Simple ('boils')."
+        note: "Second-conditional advice ('If I were you, I would...') is often compressed into 'advise + object + to-infinitive'."
       },
       {
-        q: '11. Direct: "I won’t go to that meeting," said Clara. -> Clara ___ to that meeting.',
-        options: ["denied going", "refused to go", "admitted going", "insisted going"],
+        q: '9. Direct: "Did you remember to lock the safe or not?" the boss asked. -> The boss asked ___ the safe.',
+        options: ["if had I remembered to lock", "whether I had remembered to lock", "that I had remembered locking", "did I remember to lock"],
         answer: 1,
-        note: "Refusing an action/invitation is naturally reported with 'refuse to + verb'."
+        note: "'Whether ... (or not)' is preferred over 'if' in formal/complete alternative questions, with statement word order and tense shift."
       },
       {
-        q: '12. Direct: "Whose coat is this on the chair?" asked Liam. -> Liam asked whose coat ___ on the chair.',
-        options: ["this was", "that was", "was that", "it is"],
-        answer: 1,
-        note: "Demonstrative 'this' shifts to 'that', keeping statement word order ('that was')."
-      },
-      {
-        q: '13. Direct: "You should see a doctor about that cough," he advised me. -> He advised me ___ a doctor about that cough.',
-        options: ["see", "seeing", "to see", "that see"],
-        answer: 2,
-        note: "'Advise + object + to-infinitive' ('advised me to see') is the standard pattern."
-      },
-      {
-        q: '14. Direct: "I was going to call you, but my phone died," said Sam. -> Sam said he ___ call me, but his phone had died.',
-        options: ["was going to", "is going to", "would go to", "had gone to"],
+        q: '10. Direct: "We’re still living in the same flat," they said last month. -> They said they ___ in the same flat.',
+        options: ["were still living", "had still been living", "still lived", "would still live"],
         answer: 0,
-        note: "'Was going to' commonly remains unchanged in reported speech."
+        note: "Present Continuous ('are still living') backshifts to Past Continuous ('were still living')."
       },
       {
-        q: '15. Direct: "I have never seen such a clear sky," she remarked. -> She remarked that she ___ such a clear sky.',
-        options: ["never saw", "has never seen", "had never seen", "was never seeing"],
-        answer: 2,
-        note: "Present Perfect ('have never seen') shifts to Past Perfect ('had never seen')."
+        q: '11. Direct: "You shouldn’t have spoken to him like that," said Claire. -> Claire said I ___ to him like that.',
+        options: ["shouldn't speak", "shouldn't have spoken", "hadn't spoken", "mustn't have spoken"],
+        answer: 1,
+        note: "'Shouldn't have + past participle' (past criticism) stays unchanged in reported speech."
+      },
+      {
+        q: '12. Direct: "I’ll definitely finish it before noon," promised Sam. -> Sam ___ it before noon.',
+        options: ["promised to finish", "promised finishing", "promised for finishing", "agreed finishing"],
+        answer: 0,
+        note: "'Promise' takes 'to + infinitive' ('promised to finish') or a 'that'-clause."
+      },
+      {
+        q: '13. Direct: "How many people attended the lecture?" asked the dean. -> The dean asked how many people ___ the lecture.',
+        options: ["had attended", "did attend", "attending", "had they attended"],
+        answer: 0,
+        note: "Past Simple ('attended') backshifts to Past Perfect ('had attended') with subject-first word order."
+      },
+      {
+        q: '14. Direct: "You may leave once you sign the form," the clerk said. -> The clerk said I ___ once I signed the form.',
+        options: ["might leave", "may have left", "had to leave", "could have left"],
+        answer: 0,
+        note: "'May' (permission/possibility) typically shifts to 'might' ('might leave')."
+      },
+      {
+        q: '15. Direct: "Let’s not hurry; we have plenty of time," suggested Leo. -> Leo suggested ___ and said we had plenty of time.',
+        options: ["not to hurry", "not hurrying", "don't hurry", "to not hurry"],
+        answer: 1,
+        note: "Negative suggestion with 'suggest' uses 'not + -ing' ('not hurrying')."
       }
     ];
 
