@@ -1,1 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reported Speech Quiz (15 Questions)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .option input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .question-card.correct {
+      border-color: var(--ok);
+    }
+
+    .question-card.wrong {
+      border-color: var(--bad);
+    }
+
+    .question-card.correct .feedback {
+      display: block;
+      color: #86efac;
+    }
+
+    .question-card.wrong .feedback {
+      display: block;
+      color: #fca5a5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #submit-btn {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    #reset-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    #result-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reported Speech Quiz</h1>
+      <p class="subtitle">15 questions • Choose the correct reported form and check your score.</p>
+    </header>
+
+    <form id="quiz-form"></form>
+
+    <div class="actions">
+      <button type="button" id="submit-btn">Check Answers</button>
+      <button type="button" id="reset-btn">Reset Quiz</button>
+    </div>
+
+    <div id="result-box"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: '1. Direct: "I am tired," Anna said. -> Anna said that she ___ tired.',
+        options: ["is", "was", "has been", "will be"],
+        answer: 1,
+        note: "Present Simple (am) shifts back to Past Simple (was)."
+      },
+      {
+        q: '2. Direct: "We visited Rome last year," they said. -> They said they ___ Rome the year before.',
+        options: ["visited", "have visited", "had visited", "were visiting"],
+        answer: 2,
+        note: "Past Simple shifts to Past Perfect (had visited), and 'last year' becomes 'the year before'."
+      },
+      {
+        q: '3. Direct: "I will call you tomorrow," Tom said. -> Tom said he ___ me the next day.',
+        options: ["will call", "can call", "would call", "called"],
+        answer: 2,
+        note: "'Will' changes to 'would', and 'tomorrow' becomes 'the next day' / 'the following day'."
+      },
+      {
+        q: '4. Direct: "Where do you live?" she asked me. -> She asked me where I ___.',
+        options: ["live", "do live", "lived", "did live"],
+        answer: 2,
+        note: "Reported questions use statement word order (subject + verb) and tense backshift."
+      },
+      {
+        q: '5. Direct: "Do you speak Spanish?" he asked. -> He asked ___ I spoke Spanish.',
+        options: ["that", "if", "did", "what"],
+        answer: 1,
+        note: "Yes/No questions take 'if' or 'whether' in reported speech."
+      },
+      {
+        q: '6. Direct: "Close the window," the teacher said to me. -> The teacher told me ___ the window.',
+        options: ["close", "closing", "to close", "closed"],
+        answer: 2,
+        note: "Commands/requests usually take 'tell/ask + object + to-infinitive'."
+      },
+      {
+        q: '7. Direct: "Don’t touch that wire!" he warned us. -> He warned us ___ that wire.',
+        options: ["not touch", "not to touch", "to not touching", "don't touch"],
+        answer: 1,
+        note: "Negative infinitive form in reported speech is 'not to + verb'."
+      },
+      {
+        q: '8. Direct: "I have finished my homework," said Leo. -> Leo said that he ___ his homework.',
+        options: ["finished", "has finished", "had finished", "was finishing"],
+        answer: 2,
+        note: "Present Perfect shifts to Past Perfect (had finished)."
+      },
+      {
+        q: '9. Direct: "I can swim," said Mia. -> Mia said she ___ swim.',
+        options: ["can", "could", "must", "may"],
+        answer: 1,
+        note: "'Can' backshifts to 'could'."
+      },
+      {
+        q: '10. Direct: "I am studying right now," Sam said. -> Sam said he was studying ___.',
+        options: ["right now", "then", "tonight", "ago"],
+        answer: 1,
+        note: "'Now' / 'right now' typically shifts to 'then' / 'at that moment'."
+      },
+      {
+        q: '11. Which reporting verb usually takes a direct object before "that"?',
+        options: ["say", "tell", "explain", "admit"],
+        answer: 1,
+        note: "'Tell' normally takes an object (told me that...), whereas 'say' does not require one."
+      },
+      {
+        q: '12. Direct: "Why are you late?" the boss asked. -> The boss asked why I ___ late.',
+        options: ["am", "was", "were", "be"],
+        answer: 1,
+        note: "Subject is 'I', so Past Simple is 'was'."
+      },
+      {
+        q: '13. Direct: "Let’s take a break," said Dan. -> Dan suggested ___ a break.',
+        options: ["take", "to take", "taking", "took"],
+        answer: 2,
+        note: "'Suggest' is commonly followed by a gerund (-ing) or a 'that' clause."
+      },
+      {
+        q: '14. Direct: "I bought this book here," Sarah said. -> Sarah said she had bought ___ book ___.',
+        options: ["this / here", "that / there", "the / here", "that / here"],
+        answer: 1,
+        note: "'This' often changes to 'that' and 'here' to 'there'."
+      },
+      {
+        q: '15. Direct: "I was sleeping when you called," said Ben. -> Ben said he ___ when I called.',
+        options: ["slept", "has slept", "had been sleeping", "is sleeping"],
+        answer: 2,
+        note: "Past Continuous often shifts to Past Perfect Continuous (had been sleeping)."
+      }
+    ];
+
+    const form = document.getElementById("quiz-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const resultBox = document.getElementById("result-box");
+
+    function renderQuiz() {
+      form.innerHTML = "";
+      resultBox.style.display = "none";
+
+      questions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qIndex}`;
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        item.options.forEach((optText, optIndex) => {
+          const label = document.createElement("label");
+          label.className = "option";
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `q-${qIndex}`;
+          input.value = optIndex;
+
+          const span = document.createElement("span");
+          span.textContent = optText;
+
+          label.appendChild(input);
+          label.appendChild(span);
+          optionsDiv.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${qIndex}`;
+
+        card.appendChild(optionsDiv);
+        card.appendChild(feedback);
+        form.appendChild(card);
+      });
+    }
+
+    function checkAnswers() {
+      let score = 0;
+
+      questions.forEach((item, qIndex) => {
+        const card = document.getElementById(`q-card-${qIndex}`);
+        const feedback = document.getElementById(`feedback-${qIndex}`);
+        const selected = document.querySelector(`input[name="q-${qIndex}"]:checked`);
+
+        card.classList.remove("correct", "wrong");
+
+        if (!selected) {
+          card.classList.add("wrong");
+          feedback.textContent = `Not answered. Correct answer: "${item.options[item.answer]}" — ${item.note}`;
+          return;
+        }
+
+        const chosen = Number(selected.value);
+        if (chosen === item.answer) {
+          score += 1;
+          card.classList.add("correct");
+          feedback.textContent = `Correct! ${item.note}`;
+        } else {
+          card.classList.add("wrong");
+          feedback.textContent = `Incorrect. Correct answer: "${item.options[item.answer]}" — ${item.note}`;
+        }
+      });
+
+      resultBox.style.display = "block";
+      resultBox.textContent = `Your score: ${score} / ${questions.length} (${Math.round((score / questions.length) * 100)}%)`;
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    submitBtn.addEventListener("click", checkAnswers);
+    resetBtn.addEventListener("click", renderQuiz);
+
+    renderQuiz();
+  </script>
+</body>
+</html>
+
 
